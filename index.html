@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AAP Pediatric GenAI Policy</title>
+<meta name="description" content="Interactive guide to the AAP policy statement on generative AI in pediatric clinical care: 23 recommendations mapped by theme and audience, with a practice readiness checklist.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jawaharjagarapu.github.io/aap-genai-policy/">
+<meta property="og:title" content="Pediatric GenAI needs pediatric proof: the AAP policy, mapped">
+<meta property="og:description" content="Interactive guide to the AAP policy statement on generative AI in pediatric clinical care (Pediatrics, Nov 2026). Explore 23 recommendations by theme and audience.">
+<meta property="og:image" content="https://jawaharjagarapu.github.io/aap-genai-policy/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Jawahar Jagarapu, MD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a policy briefing for clinicians and informatics leaders
+   IDEA an atlas plate: the policy mapped as a grid of themes against the four stages of a tool's life
+   PICTURE a clickable theme-by-stage heat grid that drives the recommendation explorer
+   COLOUR deep sea #0a2540 ground, sky #8fd3ff marks, white text, signal pink #ff5c8a for what matters
+   TYPE Hanken Grotesk 300 very large + Hanken Grotesk
+   LAYOUT laptop: title strip, then grid left + key figures right; phone: title, grid, figures stacked */
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--line:#24496f;--ink:#ffffff;--mute:#b7c9dc;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+h3{font-weight:600;font-size:17px;letter-spacing:0;line-height:1.3}
+p{margin:0 0 12px}
+a{color:var(--sky)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.mute{color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(34px,5.2vw,64px);max-width:20ch}
+.src{margin-top:16px;color:var(--mute);font-size:15px;max-width:75ch}
+.nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px}
+.nav a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+</style>
+<header class="band top"><div class="wrap">
+  <h1>Pediatric GenAI needs pediatric proof, a human in the loop, and open disclosure</h1>
+  <p class="src">Key takeaways from the AAP policy statement <em>Recommendations for the Development and Implementation of Generative Artificial Intelligence Tools in Pediatric Clinical Care</em> (Suresh, Hunter, Periard, Espinoza; Council on Clinical Information Technology and Section on Innovation in Therapeutics and Technology). Pediatrics, November 2026.</p>
+  <nav class="nav"><a href="#map">Policy map</a><a href="#recs">All recommendations</a><a href="#why">Why kids differ</a><a href="#risks">Risks</a><a href="#ready">Readiness checklist</a><a href="#scope">Scope</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.hm{display:grid;grid-template-columns:minmax(9em,1.3fr) repeat(4,minmax(0,1fr));gap:4px}
+.hm .h{font-size:14px;color:var(--mute);padding:4px 6px;align-self:end;line-height:1.2}
+.hm .rl{font-size:15px;padding:8px 6px;align-self:center;line-height:1.2}
+.cell{border:1px solid transparent;border-radius:4px;min-height:44px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;transition:transform .15s}
+.cell:hover{transform:scale(1.04)}
+.cell[aria-pressed=true]{border-color:var(--pink);box-shadow:inset 0 0 0 2px var(--pink)}
+.cell.z{color:#4f6f90;font-weight:400}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.figs{display:grid;gap:18px}
+.fg{border-top:1px solid var(--line);padding-top:12px}
+.fg b{display:block;font-weight:300;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--sky)}
+.fg b.pk{color:var(--pink)}
+.fg span{font-size:15px;color:var(--mute)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}}
+@media(max-width:520px){.hm{grid-template-columns:minmax(6.5em,1.2fr) repeat(4,minmax(0,1fr))}.hm .h{font-size:13px}.hm .rl{font-size:13px}}
+</style>
+<section class="band" id="map"><div class="wrap hero">
+  <div>
+    <h2>Where the 23 recommendations land</h2>
+    <p class="mute">Rows are recurring themes; columns are the audiences the policy addresses, from building a tool to regulating it. Each number counts recommendations touching that theme. Select a cell to filter the list below.</p>
+    <div class="hm" id="hm" role="group" aria-label="Theme by stage grid"></div>
+    <p class="hint" id="hmHint">Showing all recommendations.</p>
+  </div>
+  <aside class="figs">
+    <div class="fg"><b id="fTotal">23</b><span>recommendations across four audiences</span></div>
+    <div class="fg"><b>8</b><span>aimed at developers and researchers, the largest group, led by diverse pediatric data and validation</span></div>
+    <div class="fg"><b class="pk">Human</b><span>remains in the loop: the treating pediatrician keeps final responsibility for every medical decision</span></div>
+    <div class="fg"><b>Adult ≠ child</b><span>outputs drawn from adult data because pediatric data were missing should say so</span></div>
+  </aside>
+</div></section>
+
+<style>
+.alt{background:var(--bg2)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky);font-weight:600}
+.srch{width:min(100%,420px);font:16px "Hanken Grotesk",sans-serif;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-top:6px}
+.rec{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px}
+.rec .st{font-size:14px;color:var(--sky);margin-bottom:6px}
+.rec p{margin:8px 0 10px;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border-radius:4px;padding:2px 8px;background:#173d64;color:var(--mute)}
+.tag.on{background:var(--pink);color:#fff}
+.count{font-size:15px;color:var(--mute)}
+.empty{padding:20px;border:1px dashed var(--line);border-radius:10px;color:var(--mute)}
+.reset{background:none;border:0;color:var(--pink);text-decoration:underline;padding:0 0 0 6px;min-height:auto}
+</style>
+<section class="band alt" id="recs"><div class="wrap">
+  <h2>Every recommendation, by who has to act</h2>
+  <div class="ctrl" id="stages"></div>
+  <div class="ctrl" style="align-items:center">
+    <input class="srch" id="q" type="search" placeholder="Search, e.g. HIPAA, consent, drift" aria-label="Search recommendations">
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.pts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.pts li{border-top:1px solid var(--line);padding-top:12px}
+.pts li h3{margin-bottom:4px}
+.pts li p{margin:0;color:var(--mute)}
+.rk{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rk li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.rk b{color:var(--pink);font-weight:600}
+.rk span{color:var(--mute)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.rk li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="band"><div class="wrap two">
+  <div id="why">
+    <h2>Why pediatrics needs its own rules</h2>
+    <ul class="pts">
+      <li><h3>Children are not small adults</h3><p>Growth stages, milestones and age-specific differentials mean tools must be tuned to pediatric parameters, not borrowed from adult models.</p></li>
+      <li><h3>LLMs lag in pediatrics</h3><p>On board-style exams, GPT-4 did significantly worse in pediatrics than in adult fields such as internal medicine, surgery and psychiatry. Most studies use tests or simulations, not real patient data.</p></li>
+      <li><h3>Different workflows</h3><p>Care involves the child, the adolescent and the family together. Tools built for general settings may not fit and can add new problems.</p></li>
+      <li><h3>Data that follows a child for life</h3><p>Mental-health encounters and location data are especially sensitive; a breach can surface as identity theft decades later. Adolescent confidentiality complicates who consents.</p></li>
+      <li><h3>Training and education at stake</h3><p>Overreliance could blunt trainees' clinical reasoning and pass biased output straight into how they learn.</p></li>
+    </ul>
+  </div>
+  <div id="risks">
+    <h2>Risks the policy names</h2>
+    <ul class="rk">
+      <li><b>Hallucination</b><span>Fluent, believable output that is simply wrong.</span></li>
+      <li><b>Bias</b><span>Web-scale training text carries systemic bias; early models have repeated race-based medicine, such as race in kidney-function estimates. Filtering content can widen gaps by removing marginalized voices.</span></li>
+      <li><b>Privacy</b><span>Default settings of public chatbots are often not HIPAA compliant, so what clinicians type in matters.</span></li>
+      <li><b>Drift</b><span>Outputs vary for the same prompt and performance shifts as underlying models update, so quality checks must be ongoing.</span></li>
+      <li><b>Regulatory gap</b><span>Most FDA-cleared AI is static; frameworks for dynamic generative tools are still in development.</span></li>
+      <li><b>Inequity</b><span>Unrepresentative data puts children of color, low-income families, non-English speakers and children with disabilities at greater risk.</span></li>
+      <li><b>Commercial pressure</b><span>Fast adoption pushes against the cautious, safety-first approach the AAP asks for.</span></li>
+    </ul>
+    <p class="mute" style="margin-top:16px">The upside is real too: documentation and ambient notes, inbox drafts, discharge instructions, translation for families with limited English, prior authorization and summarizing complex records, with potential relief from burnout.</p>
+  </div>
+</div></section>
+
+<style>
+.rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:clamp(24px,4vw,56px);align-items:start}
+.ck{list-style:none;padding:0;margin:0;display:grid;gap:4px}
+.ck label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:8px;cursor:pointer;min-height:44px}
+.ck label:hover{background:var(--bg)}
+.ck input{width:20px;height:20px;margin-top:3px;accent-color:var(--pink);flex:none}
+.ck small{display:block;color:var(--mute);font-size:14px}
+.ring{position:sticky;top:24px;text-align:center}
+.ring svg{width:100%;max-width:240px;height:auto}
+.ring p{color:var(--mute);font-size:15px}
+.rb{background:transparent;border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px}
+@media(max-width:760px){.rd{grid-template-columns:minmax(0,1fr)}.ring{position:static;order:-1}.ring svg{max-width:170px}}
+</style>
+<section class="band alt" id="ready"><div class="wrap">
+  <h2>Before your practice adopts a GenAI tool</h2>
+  <p class="mute" style="max-width:70ch">A working checklist built from the policy's procurement and implementation recommendations. Ticks are saved in this browser only.</p>
+  <div class="rd">
+    <ul class="ck" id="ck"></ul>
+    <div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="82" fill="none" stroke="#24496f" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="82" fill="none" stroke="#ff5c8a" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="515.2" stroke-dashoffset="515.2" style="transition:stroke-dashoffset .4s"/><text id="pct" x="100" y="112" text-anchor="middle" fill="#fff" font-size="40" font-weight="300" font-family="Hanken Grotesk,sans-serif">0%</text></svg>
+      <p id="ckTxt">0 of 0 in place</p><button class="rb" id="ckReset" type="button">Clear ticks</button></div>
+  </div>
+</div></section>
+
+<style>
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.sc div{border-top:1px solid var(--line);padding-top:12px}
+.sc p{color:var(--mute);margin:6px 0 0}
+foot{display:block}
+.ft{margin-top:28px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.sc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="scope"><div class="wrap">
+  <h2>What the statement covers, and what it doesn't</h2>
+  <div class="sc">
+    <div><h3>In scope</h3><p>How pediatricians build and use GenAI tools to support clinical care of children and adolescents, including generalists, medical subspecialists and surgical specialists.</p></div>
+    <div><h3>Out of scope</h3><p>Children, teens and families using AI directly, and AI that affects children outside clinical practice.</p></div>
+    <div><h3>Status</h3><p>Not a standard of care; individual variation can be appropriate. AAP policy statements expire after five years unless reaffirmed, and the authors call for policy that keeps adapting.</p></div>
+  </div>
+  <p class="ft">Source: Suresh S, Hunter RB, Periard B, Espinoza J, et al. Pediatrics. 2026;158(5):e2026079037. <a href="https://doi.org/10.1542/peds.2026-079037">doi.org/10.1542/peds.2026-079037</a>. Recommendations are paraphrased summaries; theme tags and the readiness checklist are this dashboard's own grouping, not the AAP's. Read the full statement before citing.</p>
+</div></section>
+
+<script>
+{
+const ST=[
+ {k:'D',n:'Developers',l:'Design & development (researchers, developers)'},
+ {k:'P',n:'Procurement',l:'Evaluation & procurement (health systems)'},
+ {k:'C',n:'Clinical use',l:'Clinical integration (health systems, developers)'},
+ {k:'G',n:'Oversight',l:'Governance (regulators and all key players)'}];
+const TH=[['eq','Equity & bias'],['pv','Privacy & data'],['va','Validation'],['tr','Transparency'],['ho','Human oversight'],['mo','Monitoring'],['fa','Family-centered'],['ed','Education & partnership']];
+const TN=Object.fromEntries(TH);
+const R=[
+ ['D','Build training sets that reflect the full diversity of children (race, age, ethnicity, gender, sexuality, ability, income). Adult data misses developmental and physiologic differences.',['eq','va']],
+ ['D','Design for family-centered care so AI supports, not disrupts, the parent-child-pediatrician relationship.',['fa']],
+ ['D','Validate for bias, accuracy, safety and efficacy across pediatric subgroups and developmental stages, and report the results openly.',['va','eq','tr']],
+ ['D','Use, sell, license or monetize identifiable patient data for AI only with proper consent, clear transparency to families, and safeguards fitting an institution\'s custodial duty to children.',['pv','tr']],
+ ['D','Protect privacy with security that blocks re-identification of de-identified data, especially for very rare genetic conditions.',['pv']],
+ ['D','Be open about how patient data are used, stored and protected.',['pv','tr']],
+ ['D','Offer accessible ways for pediatricians, patients and families to request data removal, stating which data can be deleted and the limits once a model is trained.',['pv','fa','tr']],
+ ['D','Build HIPAA-compliant post-deployment monitoring with health systems and regulators, and flag any output extrapolated from adult data for lack of pediatric data.',['mo','tr']],
+ ['P','Check that vendors validated tools across diverse pediatric populations.',['va','eq']],
+ ['P','Watch for conflicts of interest and use tools with that awareness.',['tr']],
+ ['P','Do full HIPAA due diligence on security practices and have business associate agreements in place.',['pv']],
+ ['P','Confirm the tool collects only the minimum data it needs and is clear about how data are used.',['pv','tr']],
+ ['P','Review how the tool monitors its own performance and reports errors.',['mo']],
+ ['C','Promote equitable access so rollout does not widen disparities or create new barriers for vulnerable groups.',['eq']],
+ ['C','Write clinical safety protocols that spell out human oversight and when to intervene.',['ho']],
+ ['C','Run strong error detection, reporting and continuous quality monitoring.',['mo']],
+ ['C','Create disclosure frameworks aligned with state law, in plain, culturally appropriate language, that explain how much AI was involved and support shared decisions.',['tr','fa']],
+ ['C','Keep a human in the loop: final responsibility stays with the treating pediatrician. Any move toward autonomy needs rigorous validation and regulatory approval.',['ho']],
+ ['G','Regulators: require pediatric-specific evidence of safety and efficacy before approving tools for children and adolescents.',['va']],
+ ['G','Regulators: run premarket review and postmarket surveillance built for GenAI\'s variable answers and drift as models update.',['mo']],
+ ['G','All players: build partnerships among pediatricians, developers, researchers, ethicists, patients, families and regulators.',['ed']],
+ ['G','All players: include underrepresented voices (families of color, youth with disabilities, LGBTQ+ youth) across the product lifecycle.',['eq','fa']],
+ ['G','All players: teach GenAI at every training level, covering capabilities, limits, risks and bias, and how to talk with families about its use.',['ed','fa']]
+];
+const CK=[
+ ['Vendor shows validation across pediatric ages and subgroups','Not just adult or general benchmarks'],
+ ['Business associate agreement signed','After HIPAA security due diligence'],
+ ['Minimum-necessary data confirmed','Know exactly what the tool collects and keeps'],
+ ['Conflicts of interest reviewed','Vendor ties, incentives, pilot terms'],
+ ['Error reporting and performance monitoring in place','Including a way to catch drift after updates'],
+ ['Written safety protocol with human sign-off','Who reviews output, and when to override'],
+ ['Plain-language disclosure for families','Fits state law; says how much AI was involved'],
+ ['Equity check on access and language','Works for families with limited English and disabilities'],
+ ['Staff trained on limits and bias','And on explaining the tool to families'],
+ ['Adolescent confidentiality handled','Who consents, and what the tool can see']
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let fS=null,fT=null,q='';
+const count=(s,t)=>R.filter(r=>r[0]===s&&r[2].includes(t)).length;
+const max=Math.max(...TH.flatMap(t=>ST.map(s=>count(s.k,t[0]))));
+function drawHM(){
+  let h='<div class="h"></div>'+ST.map(s=>`<div class="h">${s.n}</div>`).join('');
+  for(const[t,tn] of TH){
+    h+=`<div class="rl">${tn}</div>`;
+    for(const s of ST){
+      const n=count(s.k,t),a=n?0.18+0.82*n/max:0,on=fS===s.k&&fT===t;
+      h+=`<button type="button" class="cell${n?'':' z'}" data-s="${s.k}" data-t="${t}" aria-pressed="${on}" aria-label="${tn}, ${s.n}: ${n}" style="background:${n?`rgba(143,211,255,${a.toFixed(2)})`:'#0d2b4b'};color:${a>.55?'#0a2540':(n?'#fff':'')}">${n}</button>`;
+    }
+  }
+  $('hm').innerHTML=h;
+}
+function drawStages(){
+  $('stages').innerHTML=`<button type="button" class="chip" data-st="" aria-pressed="${!fS}">All audiences</button>`+ST.map(s=>`<button type="button" class="chip" data-st="${s.k}" aria-pressed="${fS===s.k}">${s.n} (${R.filter(r=>r[0]===s.k).length})</button>`).join('');
+}
+function drawList(){
+  const ql=q.toLowerCase();
+  const rows=R.map((r,i)=>[r,i]).filter(([r])=>(!fS||r[0]===fS)&&(!fT||r[2].includes(fT))&&(!ql||r[1].toLowerCase().includes(ql)||r[2].some(t=>TN[t].toLowerCase().includes(ql))));
+  const st=Object.fromEntries(ST.map(s=>[s.k,s]));
+  $('list').innerHTML=rows.length?rows.map(([r])=>{const n=R.filter(x=>x[0]===r[0]).indexOf(r)+1;return `<article class="rec"><div class="st">${esc(st[r[0]].l)} · ${n}</div><p>${esc(r[1])}</p><div class="tags">${r[2].map(t=>`<span class="tag${t===fT?' on':''}">${TN[t]}</span>`).join('')}</div></article>`}).join(''):'<div class="empty">No recommendations match. Try another word or clear the filters.</div>';
+  const any=fS||fT||q;
+  $('cnt').innerHTML=`${rows.length} of ${R.length} shown${any?'<button type="button" class="reset" id="clr">Clear filters</button>':''}`;
+  $('hmHint').textContent=fT?`Filtered to ${TN[fT]} in ${ST.find(s=>s.k===fS).n}. Select the cell again to clear.`:'Showing all recommendations.';
+}
+function all(){drawHM();drawStages();drawList()}
+$('hm').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;if(fS===b.dataset.s&&fT===b.dataset.t){fS=null;fT=null}else{fS=b.dataset.s;fT=b.dataset.t}all();$('recs').scrollIntoView({behavior:'smooth'})});
+$('stages').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;fS=b.dataset.st||null;fT=null;all()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim();drawList()});
+$('cnt').addEventListener('click',e=>{if(e.target.id!=='clr')return;fS=null;fT=null;q='';$('q').value='';all()});
+let saved=[];try{saved=JSON.parse(localStorage.getItem('aapck')||'[]')}catch(e){}
+$('ck').innerHTML=CK.map((c,i)=>`<li><label for="ck${i}"><input type="checkbox" id="ck${i}" ${saved.includes(i)?'checked':''}><span>${c[0]}<small>${c[1]}</small></span></label></li>`).join('');
+function ring(){
+  const on=[...document.querySelectorAll('#ck input')].map((x,i)=>x.checked?i:-1).filter(i=>i>=0);
+  const p=on.length/CK.length;$('arc').setAttribute('stroke-dashoffset',(515.2*(1-p)).toFixed(1));
+  $('pct').textContent=Math.round(p*100)+'%';$('ckTxt').textContent=`${on.length} of ${CK.length} in place`;
+  try{localStorage.setItem('aapck',JSON.stringify(on))}catch(e){}
+}
+$('ck').addEventListener('change',ring);
+$('ckReset').addEventListener('click',()=>{document.querySelectorAll('#ck input').forEach(x=>x.checked=false);ring()});
+$('fTotal').textContent=R.length;
+all();ring();
+}
+</script>
+</body>
+</html>
